@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "description": "Curated registry of favorite third-party agent skills, upstream GitHub paths, and install commands.",
+  "favorites": [
+    {
+      "name": "design-taste-frontend (taste-skill)",
+      "repo": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "skill_path": "skills/taste-skill/SKILL.md",
+      "category": "Frontend & Design",
+      "install": "npx skills add Leonxlnx/taste-skill",
+      "note": "Anti-slop frontend aesthetic & browser finish-gate skill for production company/product sites."
+    },
+    {
+      "name": "frontend-design",
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "skill_path": "skills/frontend-design/SKILL.md",
+      "category": "Frontend & Design",
+      "install": "npx skills add anthropics/skills --skill frontend-design",
+      "note": "Distinctive, intentional UI visual direction & typography guidance."
+    },
+    {
+      "name": "web-design-guidelines",
+      "repo": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "skill_path": "skills/web-design-guidelines/SKILL.md",
+      "category": "Frontend & Design",
+      "install": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
+      "note": "Web Interface Guidelines compliance, accessibility & UX audit checklist."
+    },
+    {
+      "name": "find-skills",
+      "repo": "vercel-labs/skills",
+      "url": "https://github.com/vercel-labs/skills",
+      "skill_path": "skills/find-skills/SKILL.md",
+      "category": "Meta / Discovery",
+      "install": "npx skills add vercel-labs/skills --skill find-skills",
+      "note": "Discover and install open-source agent skills from the ecosystem."
+    },
+    {
+      "name": "expo-skills (26 Expo & EAS skills)",
+      "repo": "expo/skills",
+      "url": "https://github.com/expo/skills",
+      "skill_path": "plugins/expo/skills/",
+      "category": "Mobile (Expo / React Native)",
+      "install": "npx skills add expo/skills",
+      "note": "Official Expo & EAS skill suite: Expo Router, @expo/ui, Reanimated, Native Modules, EAS Build/Update/Hosting/Observe."
+    },
+    {
+      "name": "googleworkspace-cli (16 gws-* skills)",
+      "repo": "googleworkspace/cli",
+      "url": "https://github.com/googleworkspace/cli",
+      "skill_path": "skills/",
+      "category": "Productivity (Google Workspace)",
+      "install": "npx skills add googleworkspace/cli",
+      "note": "Official Google Workspace CLI skills for Gmail, Calendar, Docs, Tasks, and cross-service workflows."
+    }
+  ]
+}

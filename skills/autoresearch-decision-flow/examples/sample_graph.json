@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.1",
+  "title": "Neural Renderer OS · Auto-Research Decision Tree (Example)",
+  "subtitle": "True branching decision tree & dataflow: forks, conditional pruning, external prior injections, and phase gates.",
+  "updated_at": "2026-12-05 14:05 CST",
+  "default_selected": "N4",
+  "north_star_directives": [
+    {
+      "id": "D1",
+      "date": "2026-12-01",
+      "source": "user",
+      "rule": "Build a generalizable Neural Renderer OS (arbitrary ref images/VFX/SFX), NOT a single-game overfitted demo."
+    },
+    {
+      "id": "D2",
+      "date": "2026-12-05",
+      "source": "user",
+      "rule": "Ceiling first, compress later (Musk rocket / compression theory): master multi-entity binding & occlusion before 2-step compression."
+    }
+  ],
+  "eval_contract": {
+    "summary": "OS-Bench v1.1.1 (6-axis Batched DINOv2 + 9 hard gates) + annotated bbox side-by-side visual QA.",
+    "hard_gates": [
+      "bank_identity",
+      "immediate_mount",
+      "distractor_zero_bleed",
+      "vfx_trigger",
+      "anti_proxy_copy",
+      "reentry_consistency"
+    ],
+    "visual_protocol": "Inspect annotated GREEN=slot1 / RED=distractor4 contact sheets via read_file before declaring any milestone PASS.",
+    "blindspots": [
+      {
+        "id": "B1",
+        "issue": "Naive iso_ratio=12.15 masked left-pig/right-pig swap on unseen right-side scenes.",
+        "upgrade": "Added per-slot DINOv2 margin_vs_wrong and explicit d4 bleed gate in OS-Bench v1.1.1."
+      }
+    ]
+  },
+  "regression_anchors": [
+    {
+      "id": "A1",
+      "name": "g3_1180_clay_blind",
+      "best": "45.58 (OS-v3.6 s150)",
+      "note": "Zero-spoiler 3-pic organic mount + zero distractor bleed."
+    },
+    {
+      "id": "A2",
+      "name": "g4_1186_clay_vfx",
+      "best": "s2=1.00, s3=0.84 (OS-v3.6 s150)",
+      "note": "Right-side s1 spatial-shortcut canary + impulse VFX."
+    }
+  ],
+  "live_cluster": [
+    {
+      "host": "H200-1018 (8x141GB)",
+      "job": "SolarWM 16-worker preencode -> OS-v3.7 Pure-DiT",
+      "status": "LIVE",
+      "step": 1425,
+      "total": 2520,
+      "metric": "Cached parity 0.047-0.185 | 2.0-2.6x faster (16.9-26.5s/step)",
+      "eta": "~12:35 CST"
+    }
+  ],
+  "layers": [
+    {
+      "title": "Root · Backbone Selection",
+      "nodes": [
+        {
+          "id": "N0",
+          "stage": "Iter 0–4",
+          "title": "3D Instance-Bank 33B Baseline",
+          "subtitle": "5-layer orthogonal G-Buffers + Phase 1F blind master.",
+          "status": "done",
+          "is_fork": true,
+          "badge": "Root",
+          "metrics": ["3/3 DIY", "OrthoSFX 36.4dB"],
+          "outputs": ["phase1f_blind_vfx_master/step-00000160"]
+        }
+      ]
+    },
+    {
+      "title": "Fork 1 · Model Scale vs Ceiling",
+      "nodes": [
+        {
+          "id": "N1A",
+          "parents": ["N0"],
+          "edge_label": "cross-arch 1.3B distill",
+          "stage": "Phase 2 v2.0",
+          "title": "Wan 2.1-1.3B Realtime",
+          "subtitle": "34.55 FPS on L20X, but hazy quality & lost native audio.",
+          "status": "rejected",
+          "is_fork": true,
+          "badge": "Pruned",
+          "rationale": "Cross-architecture 33B->1.3B distillation hit a visual quality ceiling on 3-pic + VFX.",
+          "metrics": ["34.55 FPS", "visual haze"],
+          "rejection_refs": ["R2"],
+          "outputs": ["Archived: Phase 2 Wan 1.3B"]
+        },
+        {
+          "id": "N1B",
+          "parents": ["N0"],
+          "edge_label": "ceiling-first 33B H3",
+          "stage": "OS-v3.6",
+          "title": "Un-blindfold H3 + Box-RoPE",
+          "subtitle": "Fixed shared['ref_visual_anchor'] -> 4x-17x bank_id jump.",
+          "status": "promoted",
+          "is_fork": true,
+          "badge": "Champion (s150)",
+          "hypothesis": "Restoring dropped visual anchors unlocks true reference binding.",
+          "rationale": "Fixing positive.get -> shared.get jumped g3_1180_blind to 45.58; s300 plateaued because AdamW canceled 50x grad_mult.",
+          "metrics": ["g3_blind 45.58", "s2 1.000", "s3 0.840"],
+          "anchor_deltas": {"A1": "+8.23 vs v3.5", "A2": "s2 +0.95"},
+          "prior_refs": ["P1"],
+          "outputs": ["renderer_os_v3_6_5k/step-00000150/lora_weights.safetensors"]
+        }
+      ]
+    },
+    {
+      "title": "Fork 2 · Opening Box-RoPE Gates",
+      "nodes": [
+        {
+          "id": "N2A",
+          "parents": ["N1B"],
+          "edge_label": "gate_scale=100 buffer",
+          "stage": "Smoke Test",
+          "title": "100x Buffer Scale Warm-Start",
+          "subtitle": "13x Step-1 loss spike & buffer dropped by exporter.",
+          "status": "rejected",
+          "is_fork": true,
+          "badge": "Cond. Reject",
+          "rationale": "Caught by Codex review + 45s 2-GPU A/B smoke test before 8xH200 launch.",
+          "metrics": ["video_loss 0.79-1.18 (13x)"],
+          "review_gate": "Codex gpt-6.2-astra job_b36c9c2741c3 (P1 caught)",
+          "rejection_refs": ["R1"],
+          "outputs": ["tmp_v37_smoke/train_smoke.log"]
+        },
+        {
+          "id": "N4",
+          "parents": ["N1B"],
+          "edge_label": "gate_scale=1 + 3-group LR + cache",
+          "stage": "OS-v3.7 (LIVE)",
+          "title": "SolarWM Cache + 5x/10x ZeRO-2 LR",
+          "subtitle": "Zero-shock smooth gate opening + 2.5x cached pure-DiT speedup.",
+          "status": "live",
+          "is_fork": true,
+          "badge": "LIVE",
+          "hypothesis": "Dedicated AdamW param groups unlock Box-RoPE & deep_slot smoothly, fixing right-side s1 and d4 bleed.",
+          "rationale": "Verified bit-exact cached loss parity (0.047-0.185) and exact 5x/10x ZeRO-2 LR steps on 2-GPU H200.",
+          "metrics": ["26.5s/step full", "16.9s/step win", "21/21 pytest"],
+          "review_gate": "Codex gpt-6.2-astra job_b36c9c2741c3 (all P1s closed)",
+          "prior_refs": ["P1", "P2"],
+          "outputs": ["run_preencode_os_v3_7_8gpu_1018.sh"]
+        }
+      ]
+    },
+    {
+      "title": "Next Phase · Streaming & Compression Queue",
+      "nodes": [
+        {
+          "id": "N5",
+          "parents": ["N4"],
+          "edge_label": "after 33B OS gates pass",
+          "stage": "Phase 2 Queue",
+          "title": "Sink-Rebased Bounded-RoPE + 4-Step",
+          "subtitle": "Infinite-horizon ringing-free streaming & real-time distillation.",
+          "status": "queued",
+          "is_fork": false,
+          "badge": "Queued",
+          "unlock_gate": "All 6 OS-Bench core gates + 3D leave-reenter/occlusion stress tests pass on 33B OS.",
+          "rationale": "Deferred per ceiling-first principle until core multi-entity binding & occlusion reach target quality.",
+          "metrics": ["Target 24-33 FPS (FP8 + CausalViT24)"],
+          "prior_refs": ["P3"],
+          "outputs": []
+        }
+      ]
+    }
+  ],
+  "conditional_rejections": [
+    {
+      "id": "R1",
+      "title": "Register-buffer gate_scale=100 on non-zero warm-start",
+      "what_failed": "Step 1-3 video_loss spiked 13x (0.79-1.18 vs 0.047-0.185) and exported checkpoint dropped gate_scale buffer.",
+      "exact_setting": "MiniMax-H3 33B + DiffSynth train.py:288 requires_grad-only exporter + DeepSpeed ZeRO-2 + warm-starting from OS-v3.6 s150 where gates.20=0.000465 != 0.",
+      "root_cause": "Multiplying a non-zero warm-started gate by 100x injected 4.65% unaligned attention residual on Step 1; DiffSynth exporter skips non-parameter buffers.",
+      "reopen_if": "Using a custom checkpoint exporter that persists buffers AND initializing all Box-RoPE gates strictly at 0.0 (or using separate AdamW param-group LR instead).",
+      "linked_nodes": ["N1B", "N2A"]
+    },
+    {
+      "id": "R2",
+      "title": "Cross-architecture 33B -> Wan 2.1-1.3B realtime distillation",
+      "what_failed": "Multi-frame stitched visual QA showed hazy textures, green-mud artifacts, and lost native joint audio synthesis.",
+      "exact_setting": "Wan2.1-T2V-1.3B + SingleFrameTAEW21 at 640x352 trained on 1,582 clips with DMD2 critic_ratio=2.",
+      "root_cause": "Cross-architecture capacity gap + latent-space self-crop distortion under complex 3-pic + VFX + audio conditions.",
+      "reopen_if": "A native audio-video small backbone matching H3's latent space is available OR targeting a narrower single-style lightweight game after 33B OS teacher reaches 10/10.",
+      "linked_nodes": ["N1A"]
+    }
+  ],
+  "external_priors": [
+    {
+      "id": "P1",
+      "source_type": "paper",
+      "citation": "NVIDIA M2R (arXiv:2611.32445 Eq. A5) & Ref-Renderer (arXiv:2611.41277)",
+      "takeaway": "Box-aligned 3D RoPE + hard block-diagonal reference attention gives zero cross-slot/distractor bleed and occlusion invariance.",
+      "applicability": "3D proxy scenes providing per-frame slot masks or projected 3D boxes.",
+      "status": "adopted",
+      "linked_nodes": ["N1B", "N4"]
+    },
+    {
+      "id": "P2",
+      "source_type": "codebase",
+      "citation": "SolarWM / SolarRenderer (Junchao-cs/SolarWM · omni_preencode)",
+      "takeaway": "Pre-encode VAE & VLM prompt latents offline once, then train pure DiT -> 2x-3x faster steps and ~40GB lower VRAM.",
+      "applicability": "Fixed or periodically refreshed multi-epoch training manifests.",
+      "status": "adopted",
+      "linked_nodes": ["N4"]
+    },
+    {
+      "id": "P3",
+      "source_type": "peer_sync",
+      "citation": "Game 4 Lead (conversation://fe9b898d-c9c6-43e5-b920-466f23a954f8 · game4_h3_block_causal_core.py)",
+      "takeaway": "Periodic Sink-Rebased Bounded-RoPE Streaming (window=4, rebase_every=8, commit_noise=0.02) + 17f token_drop=0 eliminates >42s ringing & cuts latency 32%.",
+      "applicability": "Long-horizon streaming rollout on MiniMax-H3 Block-Causal KV-Cache.",
+      "status": "queued",
+      "linked_nodes": ["N5"]
+    }
+  ]
+}
