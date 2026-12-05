@@ -25,7 +25,7 @@ git clone git@github.com:YichenBC/agent-skills.git ~/Documents/agent-skills
 |---|---|---|
 | **`research-engineering-taste`** | First-principles research & engineering taste distilled around Musk's Raptor 1->3 simplification philosophy, 15°–30° topic offset, pruning rules, `1 -> 3 -> iterate` debugging, ceiling-anchored benchmarks, and paper vs. tech-report storytelling. | [SKILL.md](skills/research-engineering-taste/SKILL.md) |
 | **`autonomous-gpu-rd`** | Zero-silent-gap protocol for orchestrating multi-hour SSH GPU training, DDP preflight checks, exit watchers, cron watchdogs, and parallel multi-track R&D. | [SKILL.md](skills/autonomous-gpu-rd/SKILL.md) |
-| **`autoresearch-decision-flow`** | Low-token single-source-of-truth decision graph, conditional-rejection registry, regression anchor tracker, and interactive HTML dashboard for multi-iteration Auto-Research campaigns. | [SKILL.md](skills/autoresearch-decision-flow/SKILL.md) |
+| **`autoresearch-decision-flow`** | Low-token single-source-of-truth decision tree/dataflow DAG (`summary` ASCII tree recall), conditional-rejection registry (`exact_setting` + `reopen_if`), external prior provenance log, regression anchor tracker, and interactive SVG HTML dashboard for multi-iteration Auto-Research campaigns. | [SKILL.md](skills/autoresearch-decision-flow/SKILL.md) |
 | **`hundred-agent-panel`** | Evidence-grounded 100-agent adversarial product discovery, Go/No-Go validation, and multi-round stateful roundtable deliberation with anti-bias controls and a 5-pillar expert constitution. | [SKILL.md](skills/hundred-agent-panel/SKILL.md) |
 
 ---
